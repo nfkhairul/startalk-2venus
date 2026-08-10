@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Talk · Form 4 English · SMK RPS Betau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#120A1E;
+  --night2:#1E1233;
+  --gold:#F5C542;
+  --magenta:#FF3D8B;
+  --mint:#3EE8B0;
+  --sky:#4CC7FF;
+  --plum:#8B5CF6;
+  --cream:#FFF7EC;
+  --line:rgba(255,255,255,.16);
+  --display:'Bodoni Moda',Georgia,serif;
+  --body:'Manrope',system-ui,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--body);color:var(--cream);min-height:100vh;padding:0 0 90px;
+  background:
+    radial-gradient(ellipse 60% 44% at 10% 4%,rgba(245,197,66,.26),transparent 60%),
+    radial-gradient(ellipse 56% 46% at 92% 12%,rgba(255,61,139,.28),transparent 58%),
+    radial-gradient(ellipse 64% 50% at 72% 94%,rgba(139,92,246,.28),transparent 60%),
+    radial-gradient(ellipse 48% 40% at 18% 84%,rgba(62,232,176,.2),transparent 58%),
+    linear-gradient(180deg,var(--night),#1A0F2B 55%,var(--night));
+  background-attachment:fixed;-webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 46% 34% at 50% -4%,rgba(255,247,236,.10),transparent 66%)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:1rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+
+.card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;padding:22px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.card + .card{margin-top:16px}
+.card.solid{background:rgba(18,10,30,.76)}
+.eyebrow{font-family:var(--mono);font-size:.67rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.btn{border:none;border-radius:999px;padding:12px 22px;font-family:var(--body);font-weight:800;font-size:.92rem;
+  background:linear-gradient(150deg,var(--gold),#DA9E12);color:#2A1C00;
+  box-shadow:0 8px 22px rgba(245,197,66,.26);transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn.mag{background:linear-gradient(150deg,var(--magenta),#D91E6A);color:#fff}
+.btn.mint{background:linear-gradient(150deg,var(--mint),#16B98A);color:#03241A}
+.btn.plum{background:linear-gradient(150deg,var(--plum),#6B3FE0);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:8px 15px;font-size:.79rem}
+.btn:disabled{opacity:.36;cursor:not-allowed;transform:none}
+.field{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.08);color:var(--cream)}
+.field::placeholder{color:rgba(255,247,236,.4)}
+label.lbl{display:block;font-weight:700;margin:0 0 6px;font-size:.9rem}
+.row{margin-bottom:14px}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:26px 16px}
+.gate{display:grid;grid-template-columns:1.05fr .95fr;max-width:940px;width:100%;border-radius:28px;
+  overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.gate-hero{padding:38px 32px;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,#33124A,#120A1E 62%),radial-gradient(circle at 76% 24%,rgba(245,197,66,.42),transparent 56%);
+  background-blend-mode:screen}
+.gate-hero .kode{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.gate-hero h1{font-size:clamp(2.3rem,5.6vw,3.5rem);margin-top:14px;font-weight:900;letter-spacing:-.01em}
+.gate-hero h1 em{font-style:italic;display:block;
+  background:linear-gradient(90deg,var(--magenta),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gate-hero p{margin-top:14px;opacity:.86;max-width:34ch;font-size:.97rem}
+.carpet{position:absolute;left:0;right:0;bottom:0;height:70px;
+  background:linear-gradient(180deg,rgba(217,30,106,.0),rgba(217,30,106,.55));}
+.stars{display:flex;gap:8px;margin-top:24px;font-size:1.5rem;color:var(--gold)}
+.stars span{animation:tw 2.4s ease-in-out infinite}
+.stars span:nth-child(2){animation-delay:.3s}.stars span:nth-child(3){animation-delay:.6s}
+.stars span:nth-child(4){animation-delay:.9s}.stars span:nth-child(5){animation-delay:1.2s}
+@keyframes tw{0%,100%{opacity:.4;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+.gate-form{background:rgba(18,10,30,.88);padding:34px 32px;backdrop-filter:blur(10px)}
+.gate-form h2{font-size:1.3rem}
+.gate-form .sub{font-size:.85rem;opacity:.68;margin:6px 0 18px}
+.err{color:var(--magenta);font-weight:700;font-size:.85rem;margin-top:8px;display:none}
+.nota{font-size:.75rem;opacity:.56;margin-top:14px;line-height:1.6}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;padding:10px 0 0;
+  background:linear-gradient(180deg,rgba(18,10,30,.97),rgba(18,10,30,.76) 74%,transparent)}
+.bar{display:flex;align-items:center;gap:13px;padding:10px 15px;border-radius:16px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.av{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--display);
+  font-weight:900;background:linear-gradient(150deg,var(--magenta),var(--plum));color:#fff}
+.who{min-width:0;line-height:1.2}
+.who b{font-family:var(--display);font-size:.96rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}
+.who span{font-family:var(--mono);font-size:.63rem;opacity:.62}
+.pts{margin-left:auto;text-align:right;flex:none}
+.pts .n{font-family:var(--display);font-weight:900;font-size:1.35rem;line-height:1;color:var(--gold)}
+.pts .n.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.28);color:var(--mint)}100%{transform:scale(1)}}
+.pts small{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 10px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:none;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  color:var(--cream);font-weight:700;font-size:.76rem;white-space:nowrap}
+.step.on{background:linear-gradient(150deg,var(--gold),#DA9E12);color:#2A1C00;border-color:transparent}
+.step.ok{background:rgba(62,232,176,.2);border-color:rgba(62,232,176,.5)}
+.step.ok::before{content:"\2713  "}
+
+/* stages */
+.stage{display:none;animation:up .34s ease}
+.stage.on{display:block}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.head{margin:14px 2px 14px}
+.chip{display:inline-block;padding:4px 14px;border-radius:999px;font-family:var(--mono);font-size:.63rem;
+  letter-spacing:.16em;text-transform:uppercase;background:rgba(255,61,139,.2);color:#FFC2DA;border:1px solid rgba(255,61,139,.42)}
+.head h2{font-size:clamp(1.8rem,4.8vw,2.7rem);margin-top:12px}
+.head p{margin-top:8px;opacity:.82;max-width:66ch;font-size:.97rem}
+.objective{background:rgba(245,197,66,.11);border:1px solid rgba(245,197,66,.38);border-radius:14px;
+  padding:12px 16px;font-weight:600;font-size:.9rem;margin-bottom:16px}
+.nav-row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:18px 2px 0;flex-wrap:wrap}
+
+/* mic */
+.microw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.mic{width:88px;height:88px;border-radius:50%;border:none;position:relative;font-size:2rem;flex:none;
+  background:linear-gradient(150deg,var(--mint),#16B98A);color:#03241A;box-shadow:0 10px 26px rgba(62,232,176,.3);transition:transform .15s}
+.mic:hover{transform:scale(1.05)}
+.mic.live{background:linear-gradient(150deg,var(--magenta),#D91E6A);color:#fff;box-shadow:0 10px 30px rgba(255,61,139,.45)}
+.mic.live::after{content:"";position:absolute;inset:-11px;border-radius:50%;border:3px solid var(--magenta);animation:ping 1.3s ease-out infinite}
+@keyframes ping{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.26);opacity:0}}
+.level{display:flex;gap:3px;align-items:flex-end;height:26px}
+.level i{width:5px;border-radius:3px;background:var(--mint);height:12%;transition:height .09s}
+.live-t{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(18,10,30,.55);
+  min-height:60px;font-size:.94rem;line-height:1.75;margin-top:12px}
+.live-t .interim{opacity:.5}
+.live-t:empty::before{content:"Your words appear here as you speak…";opacity:.32;font-style:italic}
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:12px}
+.sc{border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center;background:rgba(255,255,255,.05)}
+.sc b{display:block;font-family:var(--display);font-weight:900;font-size:1.3rem}
+.sc span{font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.sc.good b{color:var(--mint)}.sc.mid b{color:var(--gold)}.sc.bad b{color:var(--magenta)}
+
+/* profile card */
+.dossier{border:1px solid rgba(245,197,66,.4);border-radius:22px;padding:0;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04))}
+.dossier .top2{padding:18px 22px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(255,61,139,.22),transparent)}
+.dossier .top2 h3{font-size:1.5rem;font-style:italic}
+.dossier .top2 .sub{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:4px}
+.slots{padding:18px 22px}
+.slot{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.slot:last-child{border-bottom:none}
+.slot .k{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem;margin-bottom:6px}
+.slot .k .ic{font-size:1.1rem}
+.slot .hint{font-size:.78rem;opacity:.6;margin-bottom:7px}
+.slot .field{border-width:1px;padding:9px 12px;font-size:.93rem}
+.slot.filled .k{color:var(--mint)}
+.slot.filled .k::after{content:"✓";margin-left:auto;color:var(--mint)}
+
+/* topic cards for speaking */
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tp{border:1px solid var(--line);border-radius:16px;padding:14px 12px;background:rgba(255,255,255,.06);
+  text-align:center;color:var(--cream);font-weight:700;font-size:.88rem;transition:transform .14s}
+.tp:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tp .ic{display:block;font-size:1.6rem;margin-bottom:6px}
+.tp.on{background:linear-gradient(150deg,var(--gold),#DA9E12);color:#2A1C00;border-color:transparent}
+.tp.spoken{background:rgba(62,232,176,.22);border-color:rgba(62,232,176,.55)}
+.tp.spoken::after{content:" ✓"}
+
+/* adjectives */
+.adjs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.adj{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);
+  color:var(--cream);font-size:.87rem;font-weight:600}
+.adj.on{background:linear-gradient(150deg,var(--plum),#6B3FE0);color:#fff;border-color:transparent}
+.adj.used{background:linear-gradient(150deg,var(--mint),#16B98A);color:#03241A;border-color:transparent}
+.adj.used::after{content:" 🔊"}
+
+/* question bank */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.qq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.06);
+  font-size:.89rem;text-align:left;color:var(--cream);line-height:1.5}
+.qq:hover{border-color:var(--sky)}
+.qq.asked{background:rgba(76,199,255,.2);border-color:var(--sky)}
+.qq.asked::before{content:"✓ "}
+
+/* turn timer */
+.turnclock{font-family:var(--display);font-weight:900;font-size:3rem;text-align:center;line-height:1}
+.turnclock.low{color:var(--magenta)}
+.whoseturn{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.wt{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:700;font-size:.86rem}
+.wt.on{background:linear-gradient(150deg,var(--magenta),#D91E6A);color:#fff;border-color:transparent}
+
+/* stars & wish */
+.sw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:760px){.sw{grid-template-columns:1fr}}
+.swc{border:1px solid var(--line);border-radius:18px;padding:16px;background:rgba(255,255,255,.06)}
+.swc h4{font-size:1.05rem;margin-bottom:8px}
+.swc.s1{border-color:rgba(245,197,66,.5)}
+.swc.s2{border-color:rgba(62,232,176,.5)}
+.swc.w1{border-color:rgba(139,92,246,.5)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.bc{border:1px solid var(--line);border-radius:14px;padding:12px;font-size:.88rem;line-height:1.6;background:rgba(255,255,255,.05)}
+.bc small{display:block;font-family:var(--mono);font-size:.62rem;opacity:.6;margin-top:7px}
+
+.meter{height:20px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden;margin:6px 0 14px}
+.meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--magenta),var(--gold));transition:width .9s ease}
+.medal{width:132px;height:132px;margin:0 auto;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 34% 28%,#fff,var(--gold) 62%);color:#2A1C00;font-family:var(--display);
+  font-weight:900;line-height:1.15;padding:10px;box-shadow:0 12px 30px rgba(245,197,66,.36)}
+.big{font-family:var(--display);font-weight:900;font-size:3rem;text-align:center;color:var(--gold)}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,150%);z-index:99;background:rgba(18,10,30,.96);
+  border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:12px 22px;font-weight:700;font-size:.85rem;
+  transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:90vw;text-align:center;backdrop-filter:blur(10px)}
+#toast.on{transform:translate(-50%,0)}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.fxs{position:absolute;font-size:20px;animation:drop 1.6s ease-in forwards}
+@keyframes drop{0%{transform:translateY(-10vh) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(400deg);opacity:0}}
+
+@media(max-width:780px){
+  .gate{grid-template-columns:1fr}
+  .who b{max-width:38vw}
+  .card{padding:18px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff;color:#000}
+  body::before,header.top,.nav-row,#toast,.microw{display:none!important}
+  .stage{display:none!important}.stage.on{display:block!important}
+  .card,.dossier{background:#fff;border:1px solid #999;box-shadow:none;backdrop-filter:none}
+  .big,.medal{color:#000}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="login">
+  <div class="gate">
+    <div class="gate-hero">
+      <div class="carpet"></div>
+      <div class="kode">FORM 4 · ENGLISH · PEOPLE AND CULTURE · SPEAKING 2.1.1 &amp; 2.1.5</div>
+      <h1>Star<em>Talk</em></h1>
+      <p>You did the reading. Now do the talking. Six things to cover, one partner, and a microphone that checks whether you actually said them.</p>
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p style="margin-top:22px;font-size:.8rem;opacity:.72">SMK RPS Betau K11 · People and Culture</p>
+    </div>
+    <div class="gate-form">
+      <h2>Sign in with DELIMa</h2>
+      <div class="sub">Use the Google email your school gave you.</div>
+      <div class="row">
+        <label class="lbl" for="in-email">DELIMa ID (Google email)</label>
+        <input class="field" id="in-email" type="email" inputmode="email" autocomplete="email" placeholder="name@moe-dl.edu.my">
+      </div>
+      <div class="row">
+        <label class="lbl" for="in-name">Your name</label>
+        <input class="field" id="in-name" type="text" autocomplete="name" placeholder="Full name">
+      </div>
+      <div class="row">
+        <label class="lbl" for="in-class">Class</label>
+        <select class="field" id="in-class"><option>4 MARS</option><option>4 JUPITER</option><option>4V</option><option>Other</option></select>
+      </div>
+      <div class="row">
+        <label class="lbl" for="in-partner">Your speaking partner</label>
+        <input class="field" id="in-partner" type="text" placeholder="Partner's name">
+      </div>
+      <button class="btn mag" id="go" style="width:100%">🎤 Step onto the red carpet</button>
+      <div class="err" id="err"></div>
+      <p class="nota">Your voice is processed inside this device and never uploaded. Print your page at the end if you want to keep it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<div id="app" hidden>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="av" id="av">?</div>
+      <div class="who"><b id="who-name">—</b><span id="who-id">—</span></div>
+      <div class="pts"><div class="n" id="pts">0</div><small>Star points</small></div>
+    </div>
+    <nav class="steps" id="steps" aria-label="Lesson stages"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1 PRE-LESSON -->
+  <section class="stage" data-s="1">
+    <div class="head">
+      <span class="chip">Pre-lesson · Stage 1</span>
+      <h2>Have you ever met a celebrity?</h2>
+      <p>If you have, tell us what happened. If you haven't — which celebrity would you most like to meet, and why? Answer out loud.</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn sm" id="pq-a">😲 Yes, I met one</button>
+        <button class="btn sm ghost" id="pq-b">🌟 No — but I'd like to meet…</button>
+      </div>
+      <div id="pq-prompt" style="font-family:var(--display);font-style:italic;font-size:1.35rem;margin-bottom:6px">Pick one above to begin.</div>
+      <div id="pq-hint" style="font-size:.86rem;opacity:.65"></div>
+      <div class="microw">
+        <button class="mic" id="pq-mic">🎙️</button>
+        <div class="level" id="pq-lvl"></div>
+        <div style="flex:1;min-width:160px">
+          <div style="font-weight:800" id="pq-l">Tap and answer</div>
+          <div style="font-size:.82rem;opacity:.65">Give a reason — "because…" is what earns the marks.</div>
+        </div>
+      </div>
+      <div class="live-t" id="pq-t"></div>
+      <div id="pq-fb" style="margin-top:10px;font-weight:600;font-size:.9rem"></div>
+    </div>
+    <div class="nav-row"><span></span><button class="btn plum next">Next stage →</button></div>
+  </section>
+
+  <!-- 2 DOSSIER -->
+  <section class="stage" data-s="2">
+    <div class="head">
+      <span class="chip">From your homework · Stage 2</span>
+      <h2>Your celebrity file</h2>
+      <p>Use what you read at home. <b>Keywords only</b> — you are going to speak from these notes, not read them out. Two or three words per box is plenty.</p>
+    </div>
+    <div class="card">
+      <div class="row">
+        <label class="lbl" for="celeb">Who is your favourite celebrity?</label>
+        <input class="field" id="celeb" placeholder="Their name">
+      </div>
+      <div class="row">
+        <label class="lbl" for="source">Where did you read about them?</label>
+        <input class="field" id="source" placeholder="Website, book, magazine…">
+      </div>
+    </div>
+    <div class="dossier">
+      <div class="top2">
+        <h3 id="dname">Your celebrity</h3>
+        <div class="sub" id="dsrc">Six things to cover · fill each box with keywords</div>
+      </div>
+      <div class="slots" id="slots"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Personality words · tap the ones that describe them</div>
+      <p style="margin:8px 0 0;font-size:.85rem;opacity:.7">Learning standard 2.1.5 is about describing character. Pick at least four — you must actually say them later.</p>
+      <div class="adjs" id="adjs"></div>
+      <p style="margin-top:12px;font-size:.88rem;opacity:.75">Chosen: <b id="nadj">0</b></p>
+    </div>
+    <div class="nav-row"><button class="btn ghost prev">← Back</button><button class="btn plum next">Next stage →</button></div>
+  </section>
+
+  <!-- 3 SPEAKING -->
+  <section class="stage" data-s="3">
+    <div class="head">
+      <span class="chip">Objective · Stage 3</span>
+      <h2>Talk to your partner</h2>
+      <p>Take turns. Tap a topic, tap the microphone, and talk about it. The app ticks the topic when it hears you cover it, and turns your personality words green when you actually say them.</p>
+    </div>
+    <div class="objective">🎯 Talk with your partner about your favourite celebrity using the information from your reading.</div>
+    <div class="card">
+      <div class="turnclock" id="turn">2:00</div>
+      <div class="whoseturn">
+        <span class="wt on" id="wt-me">Your turn</span>
+        <span class="wt" id="wt-you">Partner's turn</span>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+        <button class="btn mint" id="turn-start">▶ Start my turn</button>
+        <button class="btn ghost sm" id="turn-swap">🔄 Swap speaker</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Six things to cover · tap one, then speak</div>
+      <div class="topics" id="topics"></div>
+      <div id="topic-note" style="margin-top:14px;font-size:.94rem;line-height:1.7;opacity:.85"></div>
+      <div class="microw">
+        <button class="mic" id="sp-mic">🎙️</button>
+        <div class="level" id="sp-lvl"></div>
+        <div style="flex:1;min-width:160px">
+          <div style="font-weight:800" id="sp-l">Pick a topic first</div>
+          <div style="font-size:.82rem;opacity:.65" id="sp-sub">Speak for about 30 seconds on each one.</div>
+        </div>
+      </div>
+      <div class="live-t" id="sp-t"></div>
+      <div class="sb" id="sp-score"></div>
+      <div id="sp-fb" style="margin-top:12px;font-size:.9rem;line-height:1.7"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Ask your partner · tap a question when you have asked it</div>
+      <p style="margin:8px 0 0;font-size:.85rem;opacity:.7">Learning standard 2.1.1 is about <b>asking</b> as well as explaining. Ask at least three.</p>
+      <div class="qs" id="qbank"></div>
+      <p style="margin-top:12px;font-size:.88rem;opacity:.75">Questions asked: <b id="nq">0</b> of 3 needed</p>
+    </div>
+    <div class="nav-row"><button class="btn ghost prev">← Back</button><button class="btn plum next">Next stage →</button></div>
+  </section>
+
+  <!-- 4 POST-LESSON -->
+  <section class="stage" data-s="4">
+    <div class="head">
+      <span class="chip">Post-lesson · Stage 4</span>
+      <h2>Two stars and a wish</h2>
+      <p>Two things you liked about the speaking activity, and one suggestion to make it better. You will read these to the class.</p>
+    </div>
+    <div class="sw">
+      <div class="swc s1"><h4>⭐ Star one</h4>
+        <p class="eyebrow" style="margin-bottom:8px">Something you liked</p>
+        <textarea class="field" id="s1" rows="4" placeholder="I liked… because…"></textarea></div>
+      <div class="swc s2"><h4>⭐ Star two</h4>
+        <p class="eyebrow" style="margin-bottom:8px">Something else you liked</p>
+        <textarea class="field" id="s2" rows="4" placeholder="I also liked… because…"></textarea></div>
+      <div class="swc w1"><h4>🌙 A wish</h4>
+        <p class="eyebrow" style="margin-bottom:8px">One way to improve it</p>
+        <textarea class="field" id="w1" rows="4" placeholder="Next time it would be better if…"></textarea></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="sw-save">Add to the class board</button>
+        <button class="btn ghost sm" id="sw-say">🎙️ Say it to the class instead</button>
+      </div>
+      <div class="live-t" id="sw-t" style="display:none"></div>
+      <div class="board" id="board"></div>
+    </div>
+    <div class="nav-row"><button class="btn ghost prev">← Back</button><button class="btn plum next">My results →</button></div>
+  </section>
+
+  <!-- 5 RESULT -->
+  <section class="stage" data-s="5">
+    <div class="head">
+      <span class="chip">Reflection</span>
+      <h2>How did you do?</h2>
+    </div>
+    <div class="card">
+      <div class="medal" id="medal">…</div>
+      <div class="big" id="final" style="margin-top:14px">0</div>
+      <p style="text-align:center;opacity:.7;margin-bottom:20px">star points earned</p>
+      <div class="eyebrow">Explaining key information · the six topics</div><div class="meter"><i id="m1"></i></div>
+      <div class="eyebrow">Asking your partner questions · 2.1.1</div><div class="meter"><i id="m2"></i></div>
+      <div class="eyebrow">Describing character and personality · 2.1.5</div><div class="meter"><i id="m3"></i></div>
+      <div class="card solid" style="margin-top:16px">
+        <div class="eyebrow">Success criteria</div>
+        <div id="crit" style="margin-top:10px;line-height:2;font-size:.92rem"></div>
+      </div>
+      <div class="card solid" style="margin-top:16px">
+        <div class="eyebrow">Everything you said today</div>
+        <div id="log" style="margin-top:10px;font-size:.89rem;line-height:1.8;max-height:320px;overflow:auto"></div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <label class="lbl" for="refl">Finish these sentences:</label>
+        <textarea class="field" id="refl" rows="4" placeholder="The topic I found easiest to talk about was…&#10;A word I used to describe my celebrity is…&#10;Next time I will prepare…"></textarea>
+      </div>
+      <div class="nav-row">
+        <button class="btn ghost prev">← Back</button>
+        <button class="btn" onclick="window.print()">🖨️ Print / save</button>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<div id="toast"></div>
+<div class="fx" id="fx"></div>
+
+<script>
+/* ============================================================
+   STAR TALK — Form 4 English · People and Culture
+   2.1.1 Ask about and explain key information
+   2.1.5 Express opinions or feelings about character and personality
+   ============================================================ */
+
+const S={me:{name:'',email:'',cls:'',partner:''},pts:0,step:1,done:new Set(),rate:0.95,
+ celeb:'',topic:null,spoken:new Set(),adjPicked:new Set(),adjUsed:new Set(),
+ asked:new Set(),pqDone:false,log:[],swDone:false};
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2900);}
+function rain(n){const fx=$('#fx');for(let i=0;i<n;i++){const c=document.createElement('div');c.className='fxs';
+ c.textContent=['⭐','🎤','✨','🌟'][i%4];c.style.left=(Math.random()*96)+'%';c.style.animationDelay=(Math.random()*.5)+'s';
+ fx.appendChild(c);setTimeout(()=>c.remove(),2400);}}
+function award(n,m){S.pts+=n;const a=$('#pts');a.textContent=S.pts;
+ a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop');rain(5);if(m)toast(m+'  +'+n);}
+
+/* ---------- CONTENT ---------- */
+const TOPICS=[
+ {id:'bg', ic:'📇', n:'Personal background',
+  hint:'Full name, where and when they were born, family, how they started out.',
+  keys:['born','from','grew up','family','name','started','began','age','years old','father','mother','school'],
+  say:['He was born in…','She comes from…','He grew up in a family of…']},
+ {id:'look',ic:'👤', n:'Looks and personality',
+  hint:'What they look like, and — more importantly — what kind of person they are.',
+  keys:['tall','short','hair','eyes','looks','kind','humble','confident','funny','hardworking','friendly','generous','talented','shy','style'],
+  say:['She is tall with…','What I like about him is that he is…','People say she is…']},
+ {id:'career',ic:'🎬', n:'Career',
+  hint:'Films, songs, matches, books, contributions — what they actually do.',
+  keys:['film','movie','song','album','act','sing','play','team','career','started','role','concert','show','book','match','goal','debut'],
+  say:['He is best known for…','Her first big role was…','He has released…']},
+ {id:'ach',ic:'🏆', n:'Achievements',
+  hint:'Awards, records, milestones. Give a number or a year if you can.',
+  keys:['award','won','win','prize','record','first','best','million','trophy','champion','nominated','achievement','medal','title'],
+  say:['She won… in…','He became the first person to…','They have sold over…']},
+ {id:'why',ic:'💛', n:'Why you admire them',
+  hint:'Your opinion — and a reason. This is the part that earns the most marks.',
+  keys:['admire','because','inspire','respect','look up','motivate','reason','love','favourite','taught me','shows'],
+  say:['I admire him because…','What inspires me most is…','He shows that…']},
+ {id:'extra',ic:'🔍', n:'Other interesting details',
+  hint:'Something most people don\u2019t know. Charity work, hobbies, a surprising fact.',
+  keys:['also','charity','hobby','interesting','surprising','did you know','apart from','outside','fun fact','volunteer','charity work','apart from that'],
+  say:['Something interesting is that…','Not many people know that…','Apart from acting, he also…']}
+];
+
+const ADJS=['humble','hardworking','confident','generous','talented','determined','down-to-earth',
+ 'charismatic','creative','disciplined','outspoken','loyal','ambitious','patient','funny',
+ 'inspiring','stubborn','private','arrogant','competitive'];
+
+const QBANK=[
+ 'When did you first hear about him or her?',
+ 'What is your favourite thing he or she has done?',
+ 'Why do you think so many people like him or her?',
+ 'Would you like to meet this person? What would you ask?',
+ 'Has this person ever done something you disagree with?',
+ 'What is the most surprising thing you found out?',
+ 'Do you think he or she deserves the fame? Why?',
+ 'How is this person different from other celebrities?'
+];
+
+/* ---------- VOICE (for pronouncing adjectives) ---------- */
+let voices=[],vNarr=null;
+const NICE=/(natural|neural|premium|enhanced|siri|google|online|multilingual|wavenet)/i;
+function loadVoices(){
+ voices=speechSynthesis.getVoices();if(!voices.length)return;
+ const en=voices.filter(v=>/^en/i.test(v.lang));const pool=en.length?en:voices;
+ vNarr=[...pool].sort((a,b)=>{
+  const sc=v=>(/en[-_]GB/i.test(v.lang)?6:/en[-_](US|AU|SG|MY)/i.test(v.lang)?4:2)+(NICE.test(v.name)?7:0)+(v.localService===false?3:0);
+  return sc(b)-sc(a);})[0];
+}
+loadVoices();
+if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=loadVoices;
+setTimeout(loadVoices,700);setTimeout(loadVoices,1900);
+function narrate(text){
+ if(!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ if(vNarr)u.voice=vNarr;
+ u.lang=(vNarr&&vNarr.lang)||'en-GB';u.rate=S.rate;
+ speechSynthesis.speak(u);
+}
+
+/* ---------- SPEECH RECOGNITION ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recActive=false,curFinal='',curInterim='',onUpdate=null;
+let micStream=null,audioCtx=null,lvlTimer=null,lvlBox=null;
+function initRec(){
+ if(!SR)return null;
+ const r=new SR();r.lang='en-GB';r.continuous=true;r.interimResults=true;
+ r.onresult=ev=>{curInterim='';
+  for(let i=ev.resultIndex;i<ev.results.length;i++){
+   const t=ev.results[i][0].transcript;
+   if(ev.results[i].isFinal)curFinal+=t+' ';else curInterim+=t;}
+  if(onUpdate)onUpdate((curFinal+' '+curInterim).trim());};
+ r.onend=()=>{if(recActive){try{r.start();}catch(e){}}};
+ r.onerror=ev=>{if(/not-allowed/.test(ev.error))toast('Microphone blocked — allow it, then reload.');};
+ return r;
+}
+async function startLevel(sel){
+ lvlBox=$(sel);if(!lvlBox)return;
+ lvlBox.innerHTML='';for(let i=0;i<14;i++)lvlBox.appendChild(document.createElement('i'));
+ try{
+  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const src=audioCtx.createMediaStreamSource(micStream);
+  const an=audioCtx.createAnalyser();an.fftSize=64;src.connect(an);
+  const d=new Uint8Array(an.frequencyBinCount);
+  lvlTimer=setInterval(()=>{an.getByteFrequencyData(d);
+   [...lvlBox.children].forEach((el,i)=>el.style.height=Math.max(12,(d[i%d.length]/255)*100)+'%');},80);
+ }catch(e){}
+}
+function stopLevel(){clearInterval(lvlTimer);lvlTimer=null;
+ if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
+ if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
+ if(lvlBox)[...lvlBox.children].forEach(el=>el.style.height='12%');}
+function startRec(update,levelSel){
+ curFinal='';curInterim='';onUpdate=update;
+ if(!rec)rec=initRec();
+ if(!SR)toast('This browser cannot analyse speech. Speak to your partner anyway — Chrome gives the scoring.');
+ recActive=true;if(rec){try{rec.start();}catch(e){}}
+ startLevel(levelSel);
+}
+function stopRec(){recActive=false;if(rec){try{rec.stop();}catch(e){}}stopLevel();onUpdate=null;
+ return (curFinal+' '+curInterim).trim();}
+const REASON=/\b(because|since|as|so that|that'?s why|the reason|for example|due to|therefore)\b/i;
+
+/* ---------- login ---------- */
+$('#go').addEventListener('click',()=>{
+ const email=$('#in-email').value.trim().toLowerCase(),name=$('#in-name').value.trim(),err=$('#err');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='That doesn\u2019t look like an email address. Type your full DELIMa ID, ending in @moe-dl.edu.my.';err.style.display='block';return;}
+ if(name.length<2){err.textContent='Type your name so your teacher knows whose work this is.';err.style.display='block';return;}
+ err.style.display='none';
+ S.me={name,email,cls:$('#in-class').value,partner:$('#in-partner').value.trim()||'your partner'};
+ $('#login').style.display='none';$('#app').hidden=false;
+ $('#who-name').textContent=name;
+ $('#who-id').textContent=S.me.cls+' · with '+S.me.partner;
+ $('#av').textContent=name.trim()[0].toUpperCase();
+ $('#wt-you').textContent=S.me.partner+'\u2019s turn';
+ toast(email.endsWith('moe-dl.edu.my')?('Welcome, '+name.split(' ')[0]+'!'):'Signed in. Check your DELIMa ID with your teacher — it usually ends in @moe-dl.edu.my');
+ buildAll();go(1);
+});
+$('#in-email').addEventListener('keydown',e=>{if(e.key==='Enter')$('#in-name').focus()});
+
+/* ---------- navigation ---------- */
+const STEPS=['Warm-up','My file','Talk','Stars & wish','Result'];
+function buildSteps(){const s=$('#steps');s.innerHTML='';
+ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.className='step';b.textContent=(i+1)+'. '+n;
+  b.onclick=()=>go(i+1);s.appendChild(b);});}
+function go(n){
+ S.step=n;speechSynthesis.cancel();
+ if(recActive){stopRec();$$('.mic').forEach(m=>{m.classList.remove('live');m.textContent='🎙️';});}
+ $$('.stage').forEach(el=>el.classList.toggle('on',+el.dataset.s===n));
+ $$('#steps .step').forEach((b,i)=>{b.classList.toggle('on',i+1===n);b.classList.toggle('ok',S.done.has(i+1));});
+ if(n===5)result();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function done(n){S.done.add(n);const b=$$('#steps .step')[n-1];if(b)b.classList.add('ok');}
+document.addEventListener('click',e=>{
+ if(e.target.classList.contains('next')){done(S.step);go(Math.min(5,S.step+1));}
+ if(e.target.classList.contains('prev'))go(Math.max(1,S.step-1));
+});
+
+/* ---------- STAGE 1 · pre-lesson ---------- */
+$('#pq-a').onclick=()=>{
+ $('#pq-prompt').textContent='Tell us what happened when you met them.';
+ $('#pq-hint').textContent='Who was it? Where were you? How did you feel? What did you say to them?';
+ $$('#pq-a,#pq-b').forEach(b=>b.classList.add('ghost'));$('#pq-a').classList.remove('ghost');
+};
+$('#pq-b').onclick=()=>{
+ $('#pq-prompt').textContent='Which celebrity would you most like to meet, and why?';
+ $('#pq-hint').textContent='Name them, say why, and say what you would ask them.';
+ $$('#pq-a,#pq-b').forEach(b=>b.classList.add('ghost'));$('#pq-b').classList.remove('ghost');
+};
+$('#pq-mic').onclick=()=>{
+ const b=$('#pq-mic'),l=$('#pq-l');
+ if(!b.classList.contains('live')){
+  b.classList.add('live');b.textContent='■';l.textContent='Listening… tap to stop';
+  startRec(t=>{$('#pq-t').innerHTML=esc(t);},'#pq-lvl');
+ } else {
+  b.classList.remove('live');b.textContent='🎙️';l.textContent='Tap and answer';
+  const t=stopRec();const w=t.split(/\s+/).filter(Boolean).length;
+  S.log.push({k:'Warm-up',t});
+  const fb=$('#pq-fb');
+  if(w>=18&&REASON.test(t)){fb.innerHTML='✅ Good — an answer <b>and</b> a reason.';fb.style.color='var(--mint)';
+   S.pqDone=true;award(10,'Warm-up done.');done(1);}
+  else if(w>=18){fb.textContent='Good length, but no reason given. Say it again using "because…".';fb.style.color='var(--gold)';}
+  else if(w){fb.textContent='Too short ('+w+' words). Add who, where, and why.';fb.style.color='var(--gold)';}
+  else{fb.textContent='Nothing heard — check the microphone.';fb.style.color='var(--magenta)';}
+ }
+};
+
+/* ---------- STAGE 2 · dossier ---------- */
+function buildSlots(){
+ const box=$('#slots');box.innerHTML='';
+ TOPICS.forEach(t=>{
+  const d=document.createElement('div');d.className='slot';d.dataset.id=t.id;
+  d.innerHTML='<div class="k"><span class="ic">'+t.ic+'</span>'+esc(t.n)+'</div>'+
+   '<div class="hint">'+esc(t.hint)+'</div>'+
+   '<input class="field" id="n-'+t.id+'" placeholder="keywords only — e.g. '+esc(t.keys.slice(0,3).join(', '))+'">';
+  box.appendChild(d);
+  d.querySelector('input').addEventListener('input',e=>{
+   d.classList.toggle('filled',e.target.value.trim().length>2);
+   const n=$$('.slot.filled').length;
+   if(n===TOPICS.length){award(12,'File complete.');done(2);}
+  });
+ });
+}
+$('#celeb').addEventListener('input',e=>{
+ S.celeb=e.target.value.trim();
+ $('#dname').textContent=S.celeb||'Your celebrity';
+});
+$('#source').addEventListener('input',e=>{
+ const v=e.target.value.trim();
+ $('#dsrc').textContent=v?('Read about them in: '+v):'Six things to cover · fill each box with keywords';
+});
+function buildAdjs(){
+ const box=$('#adjs');box.innerHTML='';
+ ADJS.forEach(a=>{
+  const b=document.createElement('button');b.className='adj';b.textContent=a;b.dataset.a=a;
+  b.onclick=()=>{
+   if(S.adjPicked.has(a)){S.adjPicked.delete(a);b.classList.remove('on');}
+   else{S.adjPicked.add(a);b.classList.add('on');narrate(a);}
+   $('#nadj').textContent=S.adjPicked.size;
+   if(S.adjPicked.size===4)award(8,'Four personality words ready.');
+  };
+  box.appendChild(b);
+ });
+}
+
+/* ---------- STAGE 3 · speaking ---------- */
+let tLeft=120,tId=null,myTurn=true;
+function paintTurn(){
+ const m=Math.floor(tLeft/60),s=String(tLeft%60).padStart(2,'0');
+ const c=$('#turn');c.textContent=m+':'+s;c.classList.toggle('low',tLeft<=20);
+ $('#wt-me').classList.toggle('on',myTurn);
+ $('#wt-you').classList.toggle('on',!myTurn);
+}
+$('#turn-start').onclick=()=>{
+ if(tId)return;
+ tId=setInterval(()=>{tLeft--;paintTurn();
+  if(tLeft<=0){clearInterval(tId);tId=null;tLeft=120;setTimeout(paintTurn,900);
+   toast('Time. Swap — '+(myTurn?S.me.partner:'you')+' speaks now.');}},1000);
+};
+$('#turn-swap').onclick=()=>{clearInterval(tId);tId=null;myTurn=!myTurn;tLeft=120;paintTurn();
+ toast(myTurn?'Your turn to speak.':S.me.partner+'\u2019s turn — you listen and ask questions.');};
+
+function buildTopics(){
+ const box=$('#topics');box.innerHTML='';
+ TOPICS.forEach(t=>{
+  const b=document.createElement('button');b.className='tp';b.dataset.id=t.id;
+  b.innerHTML='<span class="ic">'+t.ic+'</span>'+esc(t.n);
+  b.onclick=()=>{
+   S.topic=t.id;
+   $$('.tp').forEach(x=>x.classList.toggle('on',x.dataset.id===t.id));
+   const note=$('#n-'+t.id);
+   $('#topic-note').innerHTML='<b>'+t.ic+' '+esc(t.n)+'</b> — '+esc(t.hint)+
+    (note&&note.value.trim()?'<br><span style="color:var(--gold)">Your notes: '+esc(note.value)+'</span>':
+     '<br><span style="opacity:.6">No notes yet — you can still speak from memory.</span>')+
+    '<br><span style="opacity:.75;font-size:.88rem">Try starting with: '+t.say.map(esc).join(' &nbsp;·&nbsp; ')+'</span>';
+   $('#sp-l').textContent='Tap to talk about '+t.n.toLowerCase();
+  };
+  box.appendChild(b);
+ });
+}
+$('#sp-mic').onclick=()=>{
+ const b=$('#sp-mic'),l=$('#sp-l');
+ if(!S.topic&&!b.classList.contains('live')){toast('Pick one of the six topics first.');return;}
+ if(!b.classList.contains('live')){
+  b.classList.add('live');b.textContent='■';l.textContent='Listening… tap to stop';
+  $('#sp-t').innerHTML='';
+  startRec(t=>{$('#sp-t').innerHTML=esc(t);},'#sp-lvl');
+ } else {
+  b.classList.remove('live');b.textContent='🎙️';l.textContent='Pick a topic, then tap';
+  const t=stopRec(),low=t.toLowerCase();
+  const T=TOPICS.find(x=>x.id===S.topic);
+  const words=t.split(/\s+/).filter(Boolean).length;
+  S.log.push({k:T.n,t});
+  /* did they actually cover the topic? */
+  const hits=T.keys.filter(k=>low.includes(k)).length;
+  const covered=words>=25&&hits>=1;
+  /* which personality words did they say? */
+  const said=[...S.adjPicked].filter(a=>low.includes(a.toLowerCase().split('-')[0]));
+  said.forEach(a=>{S.adjUsed.add(a);
+   const el=$('.adj[data-a="'+CSS.escape(a)+'"]');if(el)el.classList.add('used');});
+  const named=S.celeb&&low.includes(S.celeb.toLowerCase().split(' ')[0].toLowerCase());
+  const cls=(v,g,m)=>v>=g?'good':v>=m?'mid':'bad';
+  $('#sp-score').innerHTML=
+   '<div class="sc '+cls(words,45,20)+'"><b>'+words+'</b><span>words</span></div>'+
+   '<div class="sc '+cls(hits,2,1)+'"><b>'+hits+'</b><span>topic clues</span></div>'+
+   '<div class="sc '+cls(said.length,2,1)+'"><b>'+said.length+'</b><span>personality words</span></div>'+
+   '<div class="sc '+(REASON.test(t)?'good':'bad')+'"><b>'+(REASON.test(t)?'Yes':'No')+'</b><span>gave a reason</span></div>';
+  let msg='';
+  if(!words){msg='<span style="color:var(--magenta)">Nothing heard. Check the microphone and try again.</span>';}
+  else if(covered){
+   S.spoken.add(S.topic);
+   const el=$('.tp[data-id="'+S.topic+'"]');if(el)el.classList.add('spoken');
+   msg='<span style="color:var(--mint)">✅ Covered — you gave real information about '+esc(T.n.toLowerCase())+'.</span>';
+   award(10,T.n+' covered.');
+   if(S.spoken.size>=4)done(3);
+  } else if(words<25){
+   msg='<span style="color:var(--gold)">⚠️ Too short. Give at least three sentences about this topic.</span>';
+  } else {
+   msg='<span style="color:var(--gold)">⚠️ You spoke, but I didn\u2019t hear details about '+esc(T.n.toLowerCase())+'. Try using words like: '+T.keys.slice(0,5).map(esc).join(', ')+'.</span>';
+  }
+  if(said.length)msg+='<br><span style="opacity:.85">Personality words you used: '+said.map(esc).join(', ')+'</span>';
+  if(S.topic==='look'&&!said.length)msg+='<br><span style="color:var(--gold)">This topic needs personality words — say two of the ones you chose.</span>';
+  if(S.topic==='why'&&!REASON.test(t))msg+='<br><span style="color:var(--gold)">"Why you admire them" must include "because".</span>';
+  if(!named&&S.celeb)msg+='<br><span style="opacity:.7">Tip: say your celebrity\u2019s name out loud so your partner is sure who you mean.</span>';
+  $('#sp-fb').innerHTML=msg;
+ }
+};
+function buildQBank(){
+ const box=$('#qbank');box.innerHTML='';
+ QBANK.forEach((q,i)=>{
+  const b=document.createElement('button');b.className='qq';b.textContent=q;
+  b.onclick=()=>{
+   if(S.asked.has(i)){S.asked.delete(i);b.classList.remove('asked');}
+   else{S.asked.add(i);b.classList.add('asked');narrate(q);
+    if(S.asked.size===3)award(12,'Three questions asked.');}
+   $('#nq').textContent=S.asked.size;
+  };
+  box.appendChild(b);
+ });
+}
+
+/* ---------- STAGE 4 · two stars and a wish ---------- */
+const BOARD=[];
+function paintBoard(){
+ $('#board').innerHTML=BOARD.length?BOARD.map(x=>
+  '<div class="bc">'+esc(x.t)+'<small>'+esc(x.by)+'</small></div>').join('')
+  :'<div class="bc" style="opacity:.6">The class board is empty. Add your two stars and a wish.</div>';
+}
+$('#sw-save').onclick=()=>{
+ const a=$('#s1').value.trim(),b=$('#s2').value.trim(),c=$('#w1').value.trim();
+ if(a.length<5||b.length<5||c.length<5){toast('Two stars AND a wish — fill all three boxes.');return;}
+ BOARD.push({t:'⭐ '+a,by:S.me.name});
+ BOARD.push({t:'⭐ '+b,by:S.me.name});
+ BOARD.push({t:'🌙 '+c,by:S.me.name});
+ paintBoard();S.swDone=true;award(12,'Shared with the class.');done(4);
+ $('#sw-save').disabled=true;
+};
+$('#sw-say').onclick=()=>{
+ const b=$('#sw-say'),box=$('#sw-t');
+ box.style.display='block';
+ if(!b.classList.contains('rec')){
+  b.classList.add('rec');b.textContent='■ Stop';
+  startRec(t=>{box.innerHTML=esc(t);},'#pq-lvl');
+ } else {
+  b.classList.remove('rec');b.textContent='🎙️ Say it to the class instead';
+  const t=stopRec();
+  S.log.push({k:'Two stars and a wish',t});
+  if(t.split(/\s+/).filter(Boolean).length>=15){
+   BOARD.push({t:t,by:S.me.name+' (spoken)'});paintBoard();
+   S.swDone=true;award(12,'Spoken to the class.');done(4);
+  } else toast('Say all three — two stars and one wish.');
+ }
+};
+
+/* ---------- STAGE 5 · result ---------- */
+function result(){
+ $('#final').textContent=S.pts;
+ const o1=Math.round(S.spoken.size/TOPICS.length*100);
+ const o2=Math.round(Math.min(100,S.asked.size/3*100));
+ const o3=Math.round(Math.min(100,S.adjUsed.size/4*100));
+ $('#m1').style.width=o1+'%';$('#m2').style.width=o2+'%';$('#m3').style.width=o3+'%';
+ const tick=v=>v?'<span style="color:var(--mint)">✔ achieved</span>':'<span style="color:var(--magenta)">✘ not yet</span>';
+ const missing=TOPICS.filter(t=>!S.spoken.has(t.id)).map(t=>t.n);
+ $('#crit').innerHTML=
+  '• Talked about the celebrity using information from your reading — '+tick(S.spoken.size>=4)+' ('+S.spoken.size+'/6 topics)<br>'+
+  '• Asked your partner questions — '+tick(S.asked.size>=3)+' ('+S.asked.size+' questions)<br>'+
+  '• Described character and personality — '+tick(S.adjUsed.size>=2)+' ('+S.adjUsed.size+' words actually said)<br>'+
+  '• Gave a reason for admiring them — '+tick(S.spoken.has('why'))+'<br>'+
+  '• Two stars and a wish — '+tick(S.swDone)+
+  (missing.length?'<br><br><span style="opacity:.8">Still to cover next time: '+missing.map(esc).join(', ')+'</span>':'');
+ $('#log').innerHTML=S.log.length?S.log.map(x=>
+  '<p style="margin-bottom:10px"><span class="chip" style="margin-right:8px">'+esc(x.k)+'</span>'+
+  esc(x.t||'(spoken — not transcribed)')+'</p>').join(''):'<p style="opacity:.6">Nothing recorded yet.</p>';
+ const t=(o1+o2+o3)/3;
+ const m=t>=85?['HEADLINE','ACT','🏆']:t>=62?['RISING','STAR','🌟']:t>=38?['GOOD','START','⭐']:['KEEP','TALKING','🎤'];
+ $('#medal').innerHTML='<div style="font-size:1.4rem">'+m[2]+'</div><div>'+m[0]+'<br>'+m[1]+'</div>';
+ rain(16);
+}
+
+/* ---------- boot ---------- */
+function buildAll(){
+ buildSteps();buildSlots();buildAdjs();buildTopics();buildQBank();paintTurn();paintBoard();
+}
+</script>
+</body>
+</html>
